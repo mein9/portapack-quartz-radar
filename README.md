@@ -103,6 +103,17 @@ MAYHEM_DIR=/path/to/mayhem-v2.4.0 ARM_GCC_DIR=/path/to/gcc-arm-none-eabi-9-2019-
 
 ---
 
+## Caveats & Limitations
+
+Crystal CFO fingerprinting is a real physical-layer signal, not magic — keep these limits in mind:
+
+- **Temperature drift:** Crystal frequency shifts with temperature (typically **2–10 ppm** as a phone warms up in a pocket or under load). Adjust the tolerance (`1.0p`–`4.0p`) if a warming device splits across two clusters.
+- **Crowd collisions:** Most consumer BLE crystals fall within `±20 ppm`. In dense environments, two unrelated devices can naturally share a nearly identical offset and merge into one cluster.
+- **HackRF oscillator drift:** Without an external TCXO, the HackRF's own crystal drifts a few ppm during warmup, rotating all blips together. Select a stationary nearby beacon and press **`Ref 0`** to cancel receiver drift.
+- **Spoofing on custom hardware / SDRs:** Standard consumer phones and beacons cannot alter their PLL offset per packet from the OS, so their crystal signature remains stable across MAC rotations. However, an SDR (like another HackRF) or low-level custom SoC firmware with PLL / crystal load-capacitor (`CTUNE`) control can intentionally shift or randomize its carrier frequency offset.
+
+---
+
 ## Compatibility
 - **Target Firmware:** Official PortaPack Mayhem **`v2.4.0`** (HackRF One + PortaPack H1/H2/H2+/H4M).
 - External `.ppma` apps are ABI-bound to their Mayhem firmware version (`VERSION_MD5`). For future Mayhem releases, re-run `./build.sh` with `MAYHEM_VERSION=<tag>`.

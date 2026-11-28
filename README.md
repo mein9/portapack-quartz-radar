@@ -4,25 +4,11 @@ A native **2.4 GHz BLE Quartz Crystal Offset Radar** external app (`.ppma`) with
 
 Plot nearby Bluetooth Low Energy transmitters on a polar radar by their **physical quartz crystal frequency offset (CFO in ppm)** and **signal strength (dBm)** — and automatically link rotating random BLE MAC addresses that come from the same physical radio crystal.
 
-```
-┌────────────────────────────────────────┐
-│ Auto   A:0 L:32 V:32  1.5p  [RSSI/CH] │
-│ [Ref 0] [<] [>] [Clr]         8X 11M  │
-├────────────────────────────────────────┤
-│                 0pp                    │
-│              .-""""-.                  │
-│     -20    .'   ●    '.    +20         │
-│           /   ◉  \     \               │
-│          │   [●]  +     │              │
-│           \      /   ● /               │
-│     -40    '.   ●    .'    +40         │
-│              '-QUARTZ-'                │
-├────────────────────────────────────────┤
-│ #1/8 Apple AirTag x3                   │
-│ Q:-12.4ppm -29780Hz C37                │
-│ -54dB P:42 ROT(3 MACs)                 │
-└────────────────────────────────────────┘
-```
+<p align="center">
+  <img src="docs/screenshot.jpg" alt="PortaPack Quartz Radar running live on HackRF PortaPack Mayhem v2.4.0" width="420">
+</p>
+
+*Running live on HackRF + PortaPack Mayhem `v2.4.0` — 6 physical quartz crystals detected across 21 rotating BLE MAC addresses (`6X 21M`), with magenta halos marking linked MAC-rotation clusters.*
 
 ---
 
